@@ -3,7 +3,29 @@
   <h1>Next Prompt</h1>
   <p><strong>Antigravity 官方规范内联下一句预测插件</strong></p>
   <p>零 API Key | 100% 复用当前对话模型 | 直接在主会话渲染可点击候选胶囊 | macOS / Linux / Windows</p>
+  <p><strong>简体中文</strong> | <a href="README_EN.md">English</a></p>
 </div>
+
+---
+
+## 效果预览
+
+<table>
+  <tr>
+    <th width="50%">浅色主题（一键直发候选胶囊）</th>
+    <th width="50%">深色主题（点击「改」原地微调发送）</th>
+  </tr>
+  <tr>
+    <td>
+      <img src="docs/images/preview-light.png" alt="浅色主题内联候选预览" width="100%" />
+    </td>
+    <td>
+      <img src="docs/images/preview-dark.png" alt="深色主题原地微调预览" width="100%" />
+    </td>
+  </tr>
+</table>
+
+> 以上预览图由仓库内置 `dist/inline.html` 实渲染生成；如需替换成完整客户端实拍截图，直接覆盖 `docs/images/preview-light.png` 与 `docs/images/preview-dark.png` 即可。
 
 ---
 
@@ -109,7 +131,9 @@ next-prompt/
 ├── assets/logo.svg           # 插件图标
 ├── rules/AGENTS.md           # 常驻预测规则
 ├── skills/next-prompt/       # /next-prompt 斜杠命令技能
-├── docs/INSTALL_AGENT.md     # 面向 Antigravity Agent 的自动安装指南
+├── docs/
+│   ├── INSTALL_AGENT.md      # 面向 Antigravity Agent 的自动安装指南
+│   └── images/               # 浅色 / 深色效果预览图
 ├── src/
 │   ├── prompts.mjs           # 共享提示词清洗与去重逻辑
 │   ├── mcp-server.mjs        # MCP App 服务端（suggest_next_prompts + ui:// 资源）

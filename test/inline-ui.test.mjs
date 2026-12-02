@@ -193,7 +193,9 @@ test('dist/inline.html completes MCP App handshake, theme switch, click-send, an
             input.value = '选项二（已微调）';
             input.dispatchEvent(new iframe.contentWindow.Event('input', { bubbles: true }));
             input.dispatchEvent(new iframe.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-            setTimeout(finish, 180);
+            setTimeout(() => {
+              requestAnimationFrame(() => requestAnimationFrame(finish));
+            }, 220);
           }, 180);
         }, 180);
         return;
