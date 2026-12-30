@@ -30,12 +30,16 @@
         --bg-secondary: var(--color-background-secondary, #27272a);
         --bg-tertiary: var(--color-background-tertiary, #323238);
         --bg-info: var(--color-background-info, rgba(129, 140, 248, 0.16));
+        --bg-success: var(--color-background-success, rgba(52, 211, 153, 0.16));
         --text-primary: var(--color-text-primary, #f4f4f5);
         --text-secondary: var(--color-text-secondary, #a1a1aa);
         --text-tertiary: var(--color-text-tertiary, #a1a1aa);
+        --text-inverse: var(--color-text-inverse, #18181b);
         --text-info: var(--color-text-info, #818cf8);
         --text-success: var(--color-text-success, #34d399);
         --text-danger: var(--color-text-danger, #f87171);
+        --border-primary: var(--color-border-primary, rgba(255, 255, 255, 0.18));
+        --border-secondary: var(--color-border-secondary, rgba(255, 255, 255, 0.1));
         --ring-primary: var(--color-ring-primary, #818cf8);
       }
     }
@@ -46,12 +50,16 @@
       --bg-secondary: var(--color-background-secondary, #27272a);
       --bg-tertiary: var(--color-background-tertiary, #323238);
       --bg-info: var(--color-background-info, rgba(129, 140, 248, 0.16));
+      --bg-success: var(--color-background-success, rgba(52, 211, 153, 0.16));
       --text-primary: var(--color-text-primary, #f4f4f5);
       --text-secondary: var(--color-text-secondary, #a1a1aa);
       --text-tertiary: var(--color-text-tertiary, #a1a1aa);
+      --text-inverse: var(--color-text-inverse, #18181b);
       --text-info: var(--color-text-info, #818cf8);
       --text-success: var(--color-text-success, #34d399);
       --text-danger: var(--color-text-danger, #f87171);
+      --border-primary: var(--color-border-primary, rgba(255, 255, 255, 0.18));
+      --border-secondary: var(--color-border-secondary, rgba(255, 255, 255, 0.1));
       --ring-primary: var(--color-ring-primary, #818cf8);
     }
 
@@ -71,57 +79,28 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--ring-primary);
+      outline-offset: 1px;
+    }
+
     .wrap {
-      padding: 6px 4px 8px;
+      padding: 4px 2px 6px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-    }
-
-    .head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .label {
-      display: inline-flex;
-      align-items: center;
       gap: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-tertiary);
-    }
-
-    .dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 999px;
-      background: var(--ring-primary);
-      opacity: 0.85;
-    }
-
-    .status {
-      font-size: 11px;
-      color: var(--text-tertiary);
-      transition: color 120ms ease;
-    }
-
-    .status.ok {
-      color: var(--text-success);
-      font-weight: 500;
-    }
-
-    .status.err {
-      color: var(--text-danger);
     }
 
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
       align-items: stretch;
+    }
+
+    .chips[hidden] {
+      display: none;
     }
 
     .chip {
@@ -206,6 +185,7 @@
       padding: 0 8px;
       align-self: stretch;
       cursor: pointer;
+      font: inherit;
       font-size: 12px;
       transition: color 100ms ease, background 100ms ease;
     }
@@ -216,6 +196,38 @@
     }
 
     .chip-edit[hidden] {
+      display: none;
+    }
+
+    .settings-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      min-height: 30px;
+      padding: 0 7px;
+      border-radius: 10px;
+      border: 1px solid var(--border-primary);
+      background: var(--bg-secondary);
+      color: var(--text-tertiary);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    }
+
+    .settings-btn:hover {
+      border-color: var(--ring-primary);
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+    }
+
+    .settings-btn.open {
+      border-color: var(--ring-primary);
+      background: var(--bg-info);
+      color: var(--text-info);
+    }
+
+    .settings-btn[hidden] {
       display: none;
     }
 
@@ -230,17 +242,29 @@
       display: none;
     }
 
-    .editor-input {
+    .editor-input,
+    .note-input {
       flex: 1;
       min-width: 0;
-      border: 1px solid var(--ring-primary);
+      border: 1px solid var(--border-primary);
       border-radius: 8px;
-      background: var(--bg-secondary);
+      background: var(--bg-primary);
       color: var(--text-primary);
       font: inherit;
+      font-size: 12px;
+      padding: 5px 9px;
+      outline: none;
+    }
+
+    .editor-input {
       font-size: 13px;
       padding: 6px 10px;
-      outline: none;
+      border-color: var(--ring-primary);
+      background: var(--bg-secondary);
+    }
+
+    .note-input:focus {
+      border-color: var(--ring-primary);
     }
 
     .btn {
@@ -254,11 +278,32 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
     }
 
-    .btn:hover {
+    .btn.compact {
+      padding: 4px 8px;
+      border-radius: 7px;
+      background: var(--bg-primary);
+    }
+
+    .btn.ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-tertiary);
+      padding: 3px 6px;
+      font-size: 11px;
+    }
+
+    .btn.ghost:hover:not(:disabled) {
       color: var(--text-primary);
       background: var(--bg-tertiary);
+    }
+
+    .btn:hover:not(:disabled) {
+      color: var(--text-primary);
+      background: var(--bg-tertiary);
+      border-color: var(--ring-primary);
     }
 
     .btn.primary {
@@ -267,7 +312,13 @@
       color: var(--text-inverse);
     }
 
-    .btn.primary:disabled {
+    .btn.primary:hover:not(:disabled) {
+      color: var(--text-inverse);
+      background: var(--ring-primary);
+      opacity: 0.92;
+    }
+
+    .btn:disabled {
       opacity: 0.5;
       cursor: not-allowed;
     }
@@ -275,20 +326,176 @@
     .btn[hidden] {
       display: none;
     }
+
+    .settings-drawer {
+      border: 1px solid var(--border-primary);
+      border-radius: 10px;
+      background: var(--bg-secondary);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .settings-drawer[hidden] {
+      display: none;
+    }
+
+    .pref-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pref-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      min-width: 44px;
+      flex-shrink: 0;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border-primary);
+      background: var(--bg-primary);
+      color: var(--text-secondary);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.35;
+      cursor: pointer;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    }
+
+    .seg-btn:hover:not(:disabled) {
+      border-color: var(--ring-primary);
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      border-color: var(--ring-primary);
+      background: var(--bg-info);
+      color: var(--text-info);
+      font-weight: 600;
+    }
+
+    .seg-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .pref-reset {
+      margin-left: auto;
+    }
+
+    .note-controls {
+      flex: 1;
+      min-width: 180px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .status {
+      font-size: 11px;
+      line-height: 1.3;
+      color: var(--text-tertiary);
+      padding: 0 2px;
+      transition: color 120ms ease;
+    }
+
+    .status.ok {
+      color: var(--text-success);
+      font-weight: 500;
+    }
+
+    .status.err {
+      color: var(--text-danger);
+    }
+
+    .status[hidden] {
+      display: none;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="head">
-      <span class="label"><span class="dot"></span><span id="headingText">下一步建议</span></span>
-      <span id="status" class="status"></span>
+    <div id="chips" class="chips">
+      <button
+        id="settingsBtn"
+        class="settings-btn"
+        type="button"
+        aria-label="偏好设置"
+        aria-expanded="false"
+        aria-controls="settingsDrawer"
+        title="偏好设置"
+        hidden
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
     </div>
-    <div id="chips" class="chips"></div>
+
     <div id="editorBar" class="editor-bar" hidden>
       <input id="editorInput" class="editor-input" type="text" placeholder="微调后按 Enter 发送" />
       <button id="editorSend" class="btn primary" type="button">发送</button>
       <button id="editorCancel" class="btn" type="button">取消</button>
     </div>
+
+    <section id="settingsDrawer" class="settings-drawer" hidden>
+      <div class="pref-row">
+        <span id="prefCountLabel" class="pref-label">条数</span>
+        <div id="prefCountGroup" class="seg-group" role="group" aria-labelledby="prefCountLabel">
+          <button class="seg-btn" type="button" data-pref-key="count" data-pref-value="1" aria-pressed="false">1</button>
+          <button class="seg-btn" type="button" data-pref-key="count" data-pref-value="2" aria-pressed="false">2</button>
+          <button class="seg-btn" type="button" data-pref-key="count" data-pref-value="3" aria-pressed="true">3</button>
+          <button class="seg-btn" type="button" data-pref-key="count" data-pref-value="4" aria-pressed="false">4</button>
+        </div>
+        <button id="prefsReset" class="btn ghost pref-reset" type="button">恢复默认</button>
+      </div>
+
+      <div class="pref-row">
+        <span id="prefDetailLabel" class="pref-label">详细度</span>
+        <div id="prefDetailGroup" class="seg-group" role="group" aria-labelledby="prefDetailLabel">
+          <button class="seg-btn" type="button" data-pref-key="detail" data-pref-value="brief" aria-pressed="false">精简</button>
+          <button class="seg-btn" type="button" data-pref-key="detail" data-pref-value="balanced" aria-pressed="true">适中</button>
+          <button class="seg-btn" type="button" data-pref-key="detail" data-pref-value="detailed" aria-pressed="false">详细</button>
+        </div>
+      </div>
+
+      <div class="pref-row">
+        <span id="prefStyleLabel" class="pref-label">风格</span>
+        <div id="prefStyleGroup" class="seg-group" role="group" aria-labelledby="prefStyleLabel">
+          <button class="seg-btn" type="button" data-pref-key="style" data-pref-value="default" aria-pressed="true">默认</button>
+          <button class="seg-btn" type="button" data-pref-key="style" data-pref-value="engineering" aria-pressed="false">工程执行</button>
+          <button class="seg-btn" type="button" data-pref-key="style" data-pref-value="exploratory" aria-pressed="false">深入追问</button>
+          <button class="seg-btn" type="button" data-pref-key="style" data-pref-value="casual" aria-pressed="false">轻松口语</button>
+        </div>
+      </div>
+
+      <div class="pref-row">
+        <span id="prefNoteLabel" class="pref-label">备注</span>
+        <div class="note-controls">
+          <input id="noteInput" class="note-input" type="text" maxlength="120" placeholder="可选：如“优先建议补单测”" />
+          <button id="noteSave" class="btn compact primary" type="button">保存</button>
+          <button id="noteClear" class="btn compact" type="button">清空</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="status" class="status" role="status" aria-live="polite" hidden></div>
   </div>
   <!--__NEXT_PROMPT_INLINE_SCRIPT__-->
 </body>

@@ -1,8 +1,8 @@
 {
   "name": "next-prompt",
   "displayName": "Next Prompt",
-  "version": "1.1.0",
-  "description": "Zero-API-key next-prompt predictor using the active conversation model: renders compact clickable follow-up option pills directly inline inside the main conversation.",
+  "version": "1.2.0",
+  "description": "Zero-API-key next-prompt predictor using the active conversation model: renders compact bilingual inline follow-up pills with configurable count, detail, style, and custom guidance.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "el0808",

@@ -6,7 +6,11 @@ var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJS = (cb, mod) => function __require() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __export = (target, all) => {
   for (var name in all)
@@ -3258,8 +3262,8 @@ var require_utils = __commonJS({
       }
       return ind;
     }
-    function removeDotSegments(path2) {
-      let input = path2;
+    function removeDotSegments(path3) {
+      let input = path3;
       const output = [];
       let nextSlash = -1;
       let len = 0;
@@ -3333,11 +3337,11 @@ var require_utils = __commonJS({
       }
       return output.join("");
     }
-    function removeDotSegmentsRelative(path2) {
-      if (path2 === "" || path2[0] === "/") {
-        return removeDotSegments(path2);
+    function removeDotSegmentsRelative(path3) {
+      if (path3 === "" || path3[0] === "/") {
+        return removeDotSegments(path3);
       }
-      const segments = path2.split("/");
+      const segments = path3.split("/");
       const last = segments.length - 1;
       const output = [];
       let trailingDirectory = false;
@@ -3700,8 +3704,8 @@ var require_schemes = __commonJS({
       }
       if (wsComponent.resourceName) {
         const queryIndex = wsComponent.resourceName.indexOf("?");
-        const path2 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
-        wsComponent.path = path2 && path2 !== "/" ? path2 : void 0;
+        const path3 = queryIndex === -1 ? wsComponent.resourceName : wsComponent.resourceName.slice(0, queryIndex);
+        wsComponent.path = path3 && path3 !== "/" ? path3 : void 0;
         wsComponent.query = queryIndex === -1 ? void 0 : wsComponent.resourceName.slice(queryIndex + 1);
         wsComponent.resourceName = void 0;
       }
@@ -7238,12 +7242,12 @@ var require_dist = __commonJS({
         throw new Error(`Unknown format "${name}"`);
       return f;
     };
-    function addFormats(ajv, list, fs2, exportName) {
+    function addFormats(ajv, list, fs3, exportName) {
       var _a;
       var _b;
       (_a = (_b = ajv.opts.code).formats) !== null && _a !== void 0 ? _a : _b.formats = (0, codegen_1._)`require("ajv-formats/dist/formats").${exportName}`;
       for (const f of list)
-        ajv.addFormat(f, fs2[f]);
+        ajv.addFormat(f, fs3[f]);
     }
     module.exports = exports = formatsPlugin;
     Object.defineProperty(exports, "__esModule", { value: true });
@@ -7252,8 +7256,8 @@ var require_dist = __commonJS({
 });
 
 // src/mcp-server.mjs
-import fs from "node:fs";
-import path from "node:path";
+import fs2 from "node:fs";
+import path2 from "node:path";
 import { fileURLToPath } from "node:url";
 
 // node_modules/zod/v3/external.js
@@ -7734,8 +7738,8 @@ function getErrorMap() {
 
 // node_modules/zod/v3/helpers/parseUtil.js
 var makeIssue = (params) => {
-  const { data, path: path2, errorMaps, issueData } = params;
-  const fullPath = [...path2, ...issueData.path || []];
+  const { data, path: path3, errorMaps, issueData } = params;
+  const fullPath = [...path3, ...issueData.path || []];
   const fullIssue = {
     ...issueData,
     path: fullPath
@@ -7851,11 +7855,11 @@ var errorUtil;
 
 // node_modules/zod/v3/types.js
 var ParseInputLazyPath = class {
-  constructor(parent, value, path2, key) {
+  constructor(parent, value, path3, key) {
     this._cachedPath = [];
     this.parent = parent;
     this.data = value;
-    this._path = path2;
+    this._path = path3;
     this._key = key;
   }
   get path() {
@@ -11084,7 +11088,7 @@ ZodNaN.create = (params) => {
     ...processCreateParams(params)
   });
 };
-var BRAND = Symbol("zod_brand");
+var BRAND = /* @__PURE__ */ Symbol("zod_brand");
 var ZodBranded = class extends ZodType {
   _parse(input) {
     const { ctx } = this._processInputParams(input);
@@ -11344,7 +11348,6 @@ function $constructor(name, initializer3, params) {
   Object.defineProperty(_, "name", { value: name });
   return _;
 }
-var $brand = Symbol("zod_brand");
 var $ZodAsyncError = class extends Error {
   constructor() {
     super(`Encountered Promise during synchronous parse. Use .parseAsync() instead.`);
@@ -11493,10 +11496,10 @@ function assignProp(target, prop, value) {
     configurable: true
   });
 }
-function getElementAtPath(obj, path2) {
-  if (!path2)
+function getElementAtPath(obj, path3) {
+  if (!path3)
     return obj;
-  return path2.reduce((acc, key) => acc?.[key], obj);
+  return path3.reduce((acc, key) => acc?.[key], obj);
 }
 function promiseAllObject(promisesObj) {
   const keys = Object.keys(promisesObj);
@@ -11816,11 +11819,11 @@ function aborted(x, startIndex = 0) {
   }
   return false;
 }
-function prefixIssues(path2, issues) {
+function prefixIssues(path3, issues) {
   return issues.map((iss) => {
     var _a;
     (_a = iss).path ?? (_a.path = []);
-    iss.path.unshift(path2);
+    iss.path.unshift(path3);
     return iss;
   });
 }
@@ -13848,8 +13851,6 @@ function en_default2() {
 }
 
 // node_modules/zod/v4/core/registries.js
-var $output = Symbol("ZodOutput");
-var $input = Symbol("ZodInput");
 var $ZodRegistry = class {
   constructor() {
     this._map = /* @__PURE__ */ new Map();
@@ -15233,11 +15234,11 @@ function normalizeObjectSchema(schema) {
   }
   return void 0;
 }
-function getDotPath(path2) {
-  if (path2.length === 0) {
+function getDotPath(path3) {
+  if (path3.length === 0) {
     return "object root";
   }
-  return path2.reduce((acc, seg, index) => {
+  return path3.reduce((acc, seg, index) => {
     if (index === 0) {
       return String(seg);
     }
@@ -16005,6 +16006,47 @@ function preprocess(fn, schema) {
 config(en_default2());
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/types.js
+var MAX_ISSUES = 10;
+function limitIssues(schema) {
+  let count = 0;
+  let limited;
+  function build() {
+    const def = schema._zod.def;
+    const item = def.type === "array" ? def.element : def.valueType;
+    const counted = clone(item);
+    counted._zod.run = (payload, ctx) => {
+      if (count >= MAX_ISSUES)
+        return payload;
+      const result = item._zod.run(payload, ctx);
+      count += result.issues.length;
+      return result;
+    };
+    return clone(schema, { ...def, [def.type === "array" ? "element" : "valueType"]: counted });
+  }
+  schema._zod.run = (payload, ctx) => {
+    const outer = count;
+    count = 0;
+    try {
+      const result = (limited ?? (limited = build()))._zod.run(payload, ctx);
+      if (count >= MAX_ISSUES) {
+        if (result.issues.length === 0)
+          result.issues.push({ code: "custom", input: payload.value });
+        for (const issue2 of result.issues)
+          Object.assign(issue2, { continue: false });
+      }
+      return result;
+    } finally {
+      count = outer;
+    }
+  };
+  return schema;
+}
+function arrayOf(item) {
+  return limitIssues(array(item));
+}
+function recordOf(value) {
+  return limitIssues(record(string2(), value));
+}
 var LATEST_PROTOCOL_VERSION = "2025-11-25";
 var SUPPORTED_PROTOCOL_VERSIONS = [LATEST_PROTOCOL_VERSION, "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"];
 var RELATED_TASK_META_KEY = "io.modelcontextprotocol/related-task";
@@ -16165,7 +16207,7 @@ var IconSchema = object2({
    *
    * If not provided, the client should assume that the icon can be used at any size.
    */
-  sizes: array(string2()).optional(),
+  sizes: arrayOf(string2()).optional(),
   /**
    * Optional specifier for the theme this icon is designed for. `light` indicates
    * the icon is designed to be used with a light background, and `dark` indicates
@@ -16187,7 +16229,7 @@ var IconsSchema = object2({
    * - `image/svg+xml` - SVG images (scalable but requires security precautions)
    * - `image/webp` - WebP images (modern, efficient format)
    */
-  icons: array(IconSchema).optional()
+  icons: arrayOf(IconSchema).optional()
 });
 var BaseMetadataSchema = object2({
   /** Intended for programmatic or logical use, but used as a display name in past specs or fallback */
@@ -16229,10 +16271,14 @@ var ElicitationCapabilitySchema = preprocess((value) => {
     }
   }
   return value;
-}, intersection(object2({
-  form: FormElicitationCapabilitySchema.optional(),
-  url: AssertObjectSchema.optional()
-}), record(string2(), unknown()).optional()));
+}, intersection(
+  object2({
+    form: FormElicitationCapabilitySchema.optional(),
+    url: AssertObjectSchema.optional()
+  }),
+  // The left side already returns form.
+  record(string2(), unknown()).overwrite(({ form: _form, ...rest }) => rest).optional()
+));
 var ClientTasksCapabilitySchema = looseObject({
   /**
    * Present if the client supports listing tasks.
@@ -16285,7 +16331,7 @@ var ClientCapabilitiesSchema = object2({
   /**
    * Experimental, non-standard capabilities that the client supports.
    */
-  experimental: record(string2(), AssertObjectSchema).optional(),
+  experimental: recordOf(AssertObjectSchema).optional(),
   /**
    * Present if the client supports sampling from an LLM.
    */
@@ -16320,7 +16366,7 @@ var ClientCapabilitiesSchema = object2({
   /**
    * Extensions that the client supports. Keys are extension identifiers (vendor-prefix/extension-name).
    */
-  extensions: record(string2(), AssertObjectSchema).optional()
+  extensions: recordOf(AssertObjectSchema).optional()
 });
 var InitializeRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -16338,7 +16384,7 @@ var ServerCapabilitiesSchema = object2({
   /**
    * Experimental, non-standard capabilities that the server supports.
    */
-  experimental: record(string2(), AssertObjectSchema).optional(),
+  experimental: recordOf(AssertObjectSchema).optional(),
   /**
    * Present if the server supports sending log messages to the client.
    */
@@ -16385,7 +16431,7 @@ var ServerCapabilitiesSchema = object2({
   /**
    * Extensions that the server supports. Keys are extension identifiers (vendor-prefix/extension-name).
    */
-  extensions: record(string2(), AssertObjectSchema).optional()
+  extensions: recordOf(AssertObjectSchema).optional()
 });
 var InitializeResultSchema = ResultSchema.extend({
   /**
@@ -16501,7 +16547,7 @@ var ListTasksRequestSchema = PaginatedRequestSchema.extend({
   method: literal("tasks/list")
 });
 var ListTasksResultSchema = PaginatedResultSchema.extend({
-  tasks: array(TaskSchema)
+  tasks: arrayOf(TaskSchema)
 });
 var CancelTaskRequestSchema = RequestSchema.extend({
   method: literal("tasks/cancel"),
@@ -16550,7 +16596,7 @@ var AnnotationsSchema = object2({
   /**
    * Intended audience(s) for the resource.
    */
-  audience: array(RoleSchema).optional(),
+  audience: arrayOf(RoleSchema).optional(),
   /**
    * Importance hint for the resource, from 0 (least) to 1 (most).
    */
@@ -16624,13 +16670,13 @@ var ListResourcesRequestSchema = PaginatedRequestSchema.extend({
   method: literal("resources/list")
 });
 var ListResourcesResultSchema = PaginatedResultSchema.extend({
-  resources: array(ResourceSchema)
+  resources: arrayOf(ResourceSchema)
 });
 var ListResourceTemplatesRequestSchema = PaginatedRequestSchema.extend({
   method: literal("resources/templates/list")
 });
 var ListResourceTemplatesResultSchema = PaginatedResultSchema.extend({
-  resourceTemplates: array(ResourceTemplateSchema)
+  resourceTemplates: arrayOf(ResourceTemplateSchema)
 });
 var ResourceRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -16646,7 +16692,7 @@ var ReadResourceRequestSchema = RequestSchema.extend({
   params: ReadResourceRequestParamsSchema
 });
 var ReadResourceResultSchema = ResultSchema.extend({
-  contents: array(union([TextResourceContentsSchema, BlobResourceContentsSchema]))
+  contents: arrayOf(union([TextResourceContentsSchema, BlobResourceContentsSchema]))
 });
 var ResourceListChangedNotificationSchema = NotificationSchema.extend({
   method: literal("notifications/resources/list_changed"),
@@ -16696,7 +16742,7 @@ var PromptSchema = object2({
   /**
    * A list of arguments to use for templating the prompt.
    */
-  arguments: optional(array(PromptArgumentSchema)),
+  arguments: optional(arrayOf(PromptArgumentSchema)),
   /**
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
@@ -16707,7 +16753,7 @@ var ListPromptsRequestSchema = PaginatedRequestSchema.extend({
   method: literal("prompts/list")
 });
 var ListPromptsResultSchema = PaginatedResultSchema.extend({
-  prompts: array(PromptSchema)
+  prompts: arrayOf(PromptSchema)
 });
 var GetPromptRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
@@ -16717,7 +16763,7 @@ var GetPromptRequestParamsSchema = BaseRequestParamsSchema.extend({
   /**
    * Arguments to use for templating the prompt.
    */
-  arguments: record(string2(), string2()).optional()
+  arguments: recordOf(string2()).optional()
 });
 var GetPromptRequestSchema = RequestSchema.extend({
   method: literal("prompts/get"),
@@ -16834,7 +16880,7 @@ var GetPromptResultSchema = ResultSchema.extend({
    * An optional description for the prompt.
    */
   description: string2().optional(),
-  messages: array(PromptMessageSchema)
+  messages: arrayOf(PromptMessageSchema)
 });
 var PromptListChangedNotificationSchema = NotificationSchema.extend({
   method: literal("notifications/prompts/list_changed"),
@@ -16903,8 +16949,8 @@ var ToolSchema = object2({
    */
   inputSchema: object2({
     type: literal("object"),
-    properties: record(string2(), AssertObjectSchema).optional(),
-    required: array(string2()).optional()
+    properties: recordOf(AssertObjectSchema).optional(),
+    required: arrayOf(string2()).optional()
   }).catchall(unknown()),
   /**
    * An optional JSON Schema 2020-12 object defining the structure of the tool's output
@@ -16913,8 +16959,8 @@ var ToolSchema = object2({
    */
   outputSchema: object2({
     type: literal("object"),
-    properties: record(string2(), AssertObjectSchema).optional(),
-    required: array(string2()).optional()
+    properties: recordOf(AssertObjectSchema).optional(),
+    required: arrayOf(string2()).optional()
   }).catchall(unknown()).optional(),
   /**
    * Optional additional tool information.
@@ -16934,7 +16980,7 @@ var ListToolsRequestSchema = PaginatedRequestSchema.extend({
   method: literal("tools/list")
 });
 var ListToolsResultSchema = PaginatedResultSchema.extend({
-  tools: array(ToolSchema)
+  tools: arrayOf(ToolSchema)
 });
 var CallToolResultSchema = ResultSchema.extend({
   /**
@@ -16943,7 +16989,7 @@ var CallToolResultSchema = ResultSchema.extend({
    * If the Tool does not define an outputSchema, this field MUST be present in the result.
    * For backwards compatibility, this field is always present, but it may be empty.
    */
-  content: array(ContentBlockSchema).default([]),
+  content: arrayOf(ContentBlockSchema).default([]),
   /**
    * An object containing structured tool output.
    *
@@ -17046,7 +17092,7 @@ var ModelPreferencesSchema = object2({
   /**
    * Optional hints to use for model selection.
    */
-  hints: array(ModelHintSchema).optional(),
+  hints: arrayOf(ModelHintSchema).optional(),
   /**
    * How much to prioritize cost when selecting a model.
    */
@@ -17072,7 +17118,7 @@ var ToolChoiceSchema = object2({
 var ToolResultContentSchema = object2({
   type: literal("tool_result"),
   toolUseId: string2().describe("The unique identifier for the corresponding tool call."),
-  content: array(ContentBlockSchema).default([]),
+  content: arrayOf(ContentBlockSchema).default([]),
   structuredContent: object2({}).loose().optional(),
   isError: boolean2().optional(),
   /**
@@ -17091,7 +17137,7 @@ var SamplingMessageContentBlockSchema = discriminatedUnion("type", [
 ]);
 var SamplingMessageSchema = object2({
   role: RoleSchema,
-  content: union([SamplingMessageContentBlockSchema, array(SamplingMessageContentBlockSchema)]),
+  content: union([SamplingMessageContentBlockSchema, arrayOf(SamplingMessageContentBlockSchema)]),
   /**
    * See [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/47339c03c143bb4ec01a26e721a1b8fe66634ebe/docs/specification/draft/basic/index.mdx#general-fields)
    * for notes on _meta usage.
@@ -17099,7 +17145,7 @@ var SamplingMessageSchema = object2({
   _meta: record(string2(), unknown()).optional()
 });
 var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
-  messages: array(SamplingMessageSchema),
+  messages: arrayOf(SamplingMessageSchema),
   /**
    * The server's preferences for which model to select. The client MAY modify or omit this request.
    */
@@ -17123,7 +17169,7 @@ var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    * The client MAY choose to sample fewer tokens than the requested maximum.
    */
   maxTokens: number2().int(),
-  stopSequences: array(string2()).optional(),
+  stopSequences: arrayOf(string2()).optional(),
   /**
    * Optional metadata to pass through to the LLM provider. The format of this metadata is provider-specific.
    */
@@ -17132,7 +17178,7 @@ var CreateMessageRequestParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    * Tools that the model may use during generation.
    * The client MUST return an error if this field is provided but ClientCapabilities.sampling.tools is not declared.
    */
-  tools: array(ToolSchema).optional(),
+  tools: arrayOf(ToolSchema).optional(),
   /**
    * Controls how the model uses tools.
    * The client MUST return an error if this field is provided but ClientCapabilities.sampling.tools is not declared.
@@ -17187,7 +17233,7 @@ var CreateMessageResultWithToolsSchema = ResultSchema.extend({
   /**
    * Response content. May be a single block or array. May include ToolUseContent if stopReason is "toolUse".
    */
-  content: union([SamplingMessageContentBlockSchema, array(SamplingMessageContentBlockSchema)])
+  content: union([SamplingMessageContentBlockSchema, arrayOf(SamplingMessageContentBlockSchema)])
 });
 var BooleanSchemaSchema = object2({
   type: literal("boolean"),
@@ -17216,14 +17262,14 @@ var UntitledSingleSelectEnumSchemaSchema = object2({
   type: literal("string"),
   title: string2().optional(),
   description: string2().optional(),
-  enum: array(string2()),
+  enum: arrayOf(string2()),
   default: string2().optional()
 });
 var TitledSingleSelectEnumSchemaSchema = object2({
   type: literal("string"),
   title: string2().optional(),
   description: string2().optional(),
-  oneOf: array(object2({
+  oneOf: arrayOf(object2({
     const: string2(),
     title: string2()
   })),
@@ -17233,8 +17279,8 @@ var LegacyTitledEnumSchemaSchema = object2({
   type: literal("string"),
   title: string2().optional(),
   description: string2().optional(),
-  enum: array(string2()),
-  enumNames: array(string2()).optional(),
+  enum: arrayOf(string2()),
+  enumNames: arrayOf(string2()).optional(),
   default: string2().optional()
 });
 var SingleSelectEnumSchemaSchema = union([UntitledSingleSelectEnumSchemaSchema, TitledSingleSelectEnumSchemaSchema]);
@@ -17246,9 +17292,9 @@ var UntitledMultiSelectEnumSchemaSchema = object2({
   maxItems: number2().optional(),
   items: object2({
     type: literal("string"),
-    enum: array(string2())
+    enum: arrayOf(string2())
   }),
-  default: array(string2()).optional()
+  default: arrayOf(string2()).optional()
 });
 var TitledMultiSelectEnumSchemaSchema = object2({
   type: literal("array"),
@@ -17257,12 +17303,12 @@ var TitledMultiSelectEnumSchemaSchema = object2({
   minItems: number2().optional(),
   maxItems: number2().optional(),
   items: object2({
-    anyOf: array(object2({
+    anyOf: arrayOf(object2({
       const: string2(),
       title: string2()
     }))
   }),
-  default: array(string2()).optional()
+  default: arrayOf(string2()).optional()
 });
 var MultiSelectEnumSchemaSchema = union([UntitledMultiSelectEnumSchemaSchema, TitledMultiSelectEnumSchemaSchema]);
 var EnumSchemaSchema = union([LegacyTitledEnumSchemaSchema, SingleSelectEnumSchemaSchema, MultiSelectEnumSchemaSchema]);
@@ -17284,8 +17330,8 @@ var ElicitRequestFormParamsSchema = TaskAugmentedRequestParamsSchema.extend({
    */
   requestedSchema: object2({
     type: literal("object"),
-    properties: record(string2(), PrimitiveSchemaDefinitionSchema),
-    required: array(string2()).optional()
+    properties: recordOf(PrimitiveSchemaDefinitionSchema),
+    required: arrayOf(string2()).optional()
   })
 });
 var ElicitRequestURLParamsSchema = TaskAugmentedRequestParamsSchema.extend({
@@ -17336,7 +17382,7 @@ var ElicitResultSchema = ResultSchema.extend({
    * Per MCP spec, content is "typically omitted" for decline/cancel actions.
    * We normalize null to undefined for leniency while maintaining type compatibility.
    */
-  content: preprocess((val) => val === null ? void 0 : val, record(string2(), union([string2(), number2(), boolean2(), array(string2())])).optional())
+  content: preprocess((val) => val === null ? void 0 : val, recordOf(union([string2(), number2(), boolean2(), arrayOf(string2())])).optional())
 });
 var ResourceTemplateReferenceSchema = object2({
   type: literal("ref/resource"),
@@ -17371,7 +17417,7 @@ var CompleteRequestParamsSchema = BaseRequestParamsSchema.extend({
     /**
      * Previously-resolved variables in a URI template or prompt.
      */
-    arguments: record(string2(), string2()).optional()
+    arguments: recordOf(string2()).optional()
   }).optional()
 });
 var CompleteRequestSchema = RequestSchema.extend({
@@ -17395,7 +17441,7 @@ var CompleteResultSchema = ResultSchema.extend({
     /**
      * An array of completion values. Must not exceed 100 items.
      */
-    values: array(string2()).max(100),
+    values: limitIssues(array(string2()).max(100)),
     /**
      * The total number of completion options available. This can exceed the number of values actually sent in the response.
      */
@@ -17426,7 +17472,7 @@ var ListRootsRequestSchema = RequestSchema.extend({
   params: BaseRequestParamsSchema.optional()
 });
 var ListRootsResultSchema = ResultSchema.extend({
-  roots: array(RootSchema)
+  roots: arrayOf(RootSchema)
 });
 var RootsListChangedNotificationSchema = NotificationSchema.extend({
   method: literal("notifications/roots/list_changed"),
@@ -17541,7 +17587,7 @@ function isTerminal(status) {
 }
 
 // node_modules/zod-to-json-schema/dist/esm/Options.js
-var ignoreOverride = Symbol("Let zodToJsonSchema decide on which parser to use");
+var ignoreOverride = /* @__PURE__ */ Symbol("Let zodToJsonSchema decide on which parser to use");
 var defaultOptions = {
   name: void 0,
   $refStrategy: "root",
@@ -20531,7 +20577,7 @@ var Server = class extends Protocol {
 };
 
 // node_modules/@modelcontextprotocol/sdk/dist/esm/server/completable.js
-var COMPLETABLE_SYMBOL = Symbol.for("mcp.completable");
+var COMPLETABLE_SYMBOL = /* @__PURE__ */ Symbol.for("mcp.completable");
 function isCompletable(schema) {
   return !!schema && typeof schema === "object" && COMPLETABLE_SYMBOL in schema;
 }
@@ -21566,10 +21612,55 @@ var StdioServerTransport = class {
 };
 
 // src/prompts.mjs
+var VERSION = "1.2.0";
 var MAX_PROMPTS = 4;
-var MAX_PROMPT_LENGTH = 140;
-function normalizePrompts(rawList) {
+var MAX_PROMPT_LENGTH = 200;
+var MAX_CUSTOM_NOTE_LENGTH = 120;
+var PREF_COUNTS = Object.freeze([1, 2, 3, 4]);
+var PREF_DETAILS = Object.freeze(["brief", "balanced", "detailed"]);
+var PREF_STYLES = Object.freeze(["default", "engineering", "exploratory", "casual"]);
+var DEFAULT_PREFERENCES = Object.freeze({
+  count: 3,
+  detail: "balanced",
+  style: "default",
+  customNote: ""
+});
+function stripLeadingMarkdownMarkers(line) {
+  let text = String(line ?? "").trim();
+  let prev;
+  do {
+    prev = text;
+    text = text.replace(/^(?:#+\s*|>+\s*|[-*+](?:\s+|$)|\d+\.(?:\s+|$))/, "").trimStart();
+  } while (text !== prev);
+  return text;
+}
+function sanitizeCustomNote(raw) {
+  if (raw == null) return "";
+  const withoutComments = String(raw).replace(/<!--|-->/g, " ");
+  const cleanedLines = withoutComments.split(/[\r\n\u2028\u2029]+/).map(stripLeadingMarkdownMarkers).filter(Boolean);
+  const collapsed = cleanedLines.join(" ").replace(/\s+/g, " ").trim();
+  return stripLeadingMarkdownMarkers(collapsed).slice(0, MAX_CUSTOM_NOTE_LENGTH).trim();
+}
+function normalizePreferences(raw, base = DEFAULT_PREFERENCES) {
+  const safeBase = {
+    count: PREF_COUNTS.includes(base?.count) ? base.count : DEFAULT_PREFERENCES.count,
+    detail: PREF_DETAILS.includes(base?.detail) ? base.detail : DEFAULT_PREFERENCES.detail,
+    style: PREF_STYLES.includes(base?.style) ? base.style : DEFAULT_PREFERENCES.style,
+    customNote: typeof base?.customNote === "string" ? sanitizeCustomNote(base.customNote) : DEFAULT_PREFERENCES.customNote
+  };
+  if (!raw || typeof raw !== "object") {
+    return safeBase;
+  }
+  return {
+    count: PREF_COUNTS.includes(raw.count) ? raw.count : safeBase.count,
+    detail: PREF_DETAILS.includes(raw.detail) ? raw.detail : safeBase.detail,
+    style: PREF_STYLES.includes(raw.style) ? raw.style : safeBase.style,
+    customNote: typeof raw.customNote === "string" ? sanitizeCustomNote(raw.customNote) : safeBase.customNote
+  };
+}
+function normalizePrompts(rawList, maxCount = MAX_PROMPTS) {
   if (!Array.isArray(rawList)) return [];
+  const limit = Math.floor(Math.min(Math.max(1, Number(maxCount) || MAX_PROMPTS), MAX_PROMPTS));
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const item of rawList) {
@@ -21579,22 +21670,194 @@ function normalizePrompts(rawList) {
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(clean);
-    if (out.length >= MAX_PROMPTS) break;
+    if (out.length >= limit) break;
   }
   return out;
+}
+
+// src/preferences-store.mjs
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+var PREFS_START_MARKER = "<!-- next-prompt:prefs:start -->";
+var PREFS_END_MARKER = "<!-- next-prompt:prefs:end -->";
+var DETAIL_GUIDANCE = Object.freeze({
+  brief: "6-18 characters (3-8 English words), ultra-compact for instant one-click sending.",
+  balanced: "15-45 characters, clear and specific.",
+  detailed: "45-120 characters (hard cap 200), including concrete constraints, file paths, or acceptance checks."
+});
+var STYLE_GUIDANCE = Object.freeze({
+  default: "natural, direct phrasing matching the default criteria.",
+  engineering: "action-oriented engineering next steps focused on running tests, fixing errors, code review, refactoring, or shipping.",
+  exploratory: "deep-dive follow-ups focused on underlying mechanisms, alternative tradeoffs, and edge cases.",
+  casual: "relaxed, conversational chat phrasing."
+});
+function isUsablePath(value) {
+  if (typeof value !== "string") return false;
+  const trimmed = value.trim();
+  return Boolean(trimmed) && !trimmed.includes("${");
+}
+function writeFileAtomic(filePath, content) {
+  const dir = path.dirname(filePath);
+  fs.mkdirSync(dir, { recursive: true });
+  const tmpPath = path.join(
+    dir,
+    `.${path.basename(filePath)}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2)}.tmp`
+  );
+  try {
+    fs.writeFileSync(tmpPath, content, "utf8");
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+    }
+    throw err;
+  }
+}
+function resolveDataDir(explicitDir) {
+  if (isUsablePath(explicitDir)) {
+    return path.resolve(explicitDir.trim());
+  }
+  if (isUsablePath(process.env.PLUGIN_DATA)) {
+    return path.resolve(process.env.PLUGIN_DATA.trim());
+  }
+  return path.join(os.homedir(), ".gemini", "antigravity", "plugin_data", "next-prompt");
+}
+function resolvePluginRoot(explicitRoot, fallbackDir) {
+  if (isUsablePath(explicitRoot)) {
+    return path.resolve(explicitRoot.trim());
+  }
+  if (isUsablePath(fallbackDir)) {
+    return path.resolve(fallbackDir.trim());
+  }
+  if (isUsablePath(process.env.PLUGIN_ROOT)) {
+    return path.resolve(process.env.PLUGIN_ROOT.trim());
+  }
+  return path.join(os.homedir(), ".gemini", "config", "plugins", "next-prompt");
+}
+function getPrefsPath(dataDir) {
+  return path.join(resolveDataDir(dataDir), "prefs.json");
+}
+function readPreferences(dataDir) {
+  const prefsPath = getPrefsPath(dataDir);
+  try {
+    const raw = fs.readFileSync(prefsPath, "utf8");
+    const parsed = JSON.parse(raw);
+    return normalizePreferences(parsed, DEFAULT_PREFERENCES);
+  } catch {
+    return { ...DEFAULT_PREFERENCES };
+  }
+}
+function formatRulesPreferenceBlock(prefs) {
+  const p = normalizePreferences(prefs, DEFAULT_PREFERENCES);
+  const countLine = p.count === 1 ? "- Count: 1 follow-up option." : `- Count: ${p.count} follow-up options.`;
+  const lines = [
+    PREFS_START_MARKER,
+    "## Active Preferences",
+    "",
+    countLine,
+    `- Detail (${p.detail}): ${DETAIL_GUIDANCE[p.detail]}`,
+    `- Style (${p.style}): ${STYLE_GUIDANCE[p.style]}`
+  ];
+  if (p.customNote) {
+    lines.push(`- Custom guidance: ${p.customNote}`);
+  }
+  lines.push(PREFS_END_MARKER);
+  return lines.join("\n");
+}
+function formatPreferencesSummary(prefs) {
+  const p = normalizePreferences(prefs, DEFAULT_PREFERENCES);
+  const parts = [
+    `count=${p.count}`,
+    `detail=${p.detail}`,
+    `style=${p.style}`
+  ];
+  if (p.customNote) {
+    parts.push(`customNote="${p.customNote}"`);
+  }
+  return parts.join(", ");
+}
+function syncPreferencesToRules(pluginRoot, prefs) {
+  const root = resolvePluginRoot(pluginRoot);
+  const rulesPath = path.join(root, "rules", "AGENTS.md");
+  const block = formatRulesPreferenceBlock(prefs);
+  try {
+    const existing = fs.readFileSync(rulesPath, "utf8");
+    const startIdx = existing.indexOf(PREFS_START_MARKER);
+    const endIdx = startIdx === -1 ? -1 : existing.lastIndexOf(PREFS_END_MARKER);
+    let nextContent;
+    if (startIdx !== -1 && endIdx !== -1 && endIdx > startIdx) {
+      const before = existing.slice(0, startIdx);
+      const after = existing.slice(endIdx + PREFS_END_MARKER.length);
+      nextContent = `${before}${block}${after}`;
+    } else {
+      const trimmedEnd = existing.trimEnd();
+      nextContent = trimmedEnd ? `${trimmedEnd}
+
+${block}
+` : `${block}
+`;
+    }
+    writeFileAtomic(rulesPath, nextContent);
+    return true;
+  } catch {
+    return false;
+  }
+}
+function savePreferences(dataDir, pluginRoot, patch = {}) {
+  const base = patch && patch.reset === true ? { ...DEFAULT_PREFERENCES } : readPreferences(dataDir);
+  const preferences = normalizePreferences(patch, base);
+  const prefsPath = getPrefsPath(dataDir);
+  writeFileAtomic(prefsPath, JSON.stringify(preferences, null, 2) + "\n");
+  const ruleSynced = syncPreferencesToRules(pluginRoot, preferences);
+  return { preferences, ruleSynced };
 }
 
 // src/mcp-server.mjs
 var INLINE_APP_URI = "ui://next-prompt/inline.html";
 var APP_MIME_TYPE = "text/html;profile=mcp-app";
-var VERSION = "1.1.0";
-var SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
-var DEFAULT_HTML_PATH = path.join(SCRIPT_DIR, "inline.html");
+var INLINE_RESOURCE_META = {
+  ui: {
+    prefersBorder: false
+  },
+  "com.google.antigravity/ui": {
+    scrollable: false
+  }
+};
+var SCRIPT_DIR = path2.dirname(fileURLToPath(import.meta.url));
+var DEFAULT_HTML_PATH = path2.join(SCRIPT_DIR, "inline.html");
+function parseCliArgs(argv) {
+  const opts = { dataDir: "", pluginRoot: "" };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg.startsWith("--data-dir=")) {
+      opts.dataDir = arg.slice("--data-dir=".length);
+    } else if (arg === "--data-dir" && i + 1 < argv.length) {
+      opts.dataDir = argv[++i];
+    } else if (arg.startsWith("--plugin-root=")) {
+      opts.pluginRoot = arg.slice("--plugin-root=".length);
+    } else if (arg === "--plugin-root" && i + 1 < argv.length) {
+      opts.pluginRoot = argv[++i];
+    }
+  }
+  return opts;
+}
+var cliArgs = parseCliArgs(process.argv.slice(2));
+var DATA_DIR = resolveDataDir(cliArgs.dataDir);
+var PLUGIN_ROOT = resolvePluginRoot(cliArgs.pluginRoot, path2.resolve(SCRIPT_DIR, ".."));
 function loadInlineHtml() {
   const overridePath = process.env.NEXT_PROMPT_APP_HTML;
   const htmlPath = overridePath && overridePath.trim() ? overridePath.trim() : DEFAULT_HTML_PATH;
-  return fs.readFileSync(htmlPath, "utf8");
+  return fs2.readFileSync(htmlPath, "utf8");
 }
+var preferencePatchSchema = {
+  count: external_exports.number().int().min(1).max(MAX_PROMPTS).optional().describe("Number of follow-up options to show (1, 2, 3, or 4)."),
+  detail: external_exports.enum([...PREF_DETAILS]).optional().describe(`Target detail level: brief (${DETAIL_GUIDANCE.brief}), balanced (${DETAIL_GUIDANCE.balanced}), or detailed (${DETAIL_GUIDANCE.detailed})`),
+  style: external_exports.enum([...PREF_STYLES]).optional().describe("Suggestion style: default, engineering, exploratory, or casual."),
+  customNote: external_exports.string().optional().describe("Optional single-line guidance (sanitized and capped at 120 chars; empty string clears it)."),
+  reset: external_exports.boolean().optional().describe("When true, reset all preferences to defaults before applying any other provided fields.")
+};
 var server = new McpServer(
   {
     name: "next-prompt",
@@ -21614,11 +21877,7 @@ server.registerResource(
     title: "Next Prompt Inline Options",
     description: "Compact inline clickable follow-up prompt chips rendered directly in the main conversation.",
     mimeType: APP_MIME_TYPE,
-    _meta: {
-      ui: {
-        prefersBorder: false
-      }
-    }
+    _meta: INLINE_RESOURCE_META
   },
   async () => ({
     contents: [
@@ -21626,11 +21885,7 @@ server.registerResource(
         uri: INLINE_APP_URI,
         mimeType: APP_MIME_TYPE,
         text: loadInlineHtml(),
-        _meta: {
-          ui: {
-            prefersBorder: false
-          }
-        }
+        _meta: INLINE_RESOURCE_META
       }
     ]
   })
@@ -21639,9 +21894,15 @@ server.registerTool(
   "suggest_next_prompts",
   {
     title: "Next Prompts",
-    description: "Display 1 to 3 predicted next user messages as compact clickable pills directly inline in the main conversation. Call once at the end of a turn after giving your full answer.",
+    description: "Display predicted next user messages as compact clickable pills directly inline in the main conversation according to active preferences. Call once at the end of a turn after giving your full answer.",
     inputSchema: {
-      prompts: external_exports.array(external_exports.string().trim().min(1).max(MAX_PROMPT_LENGTH)).min(1).max(MAX_PROMPTS).describe("1 to 3 predicted follow-up messages written strictly in the user voice, ranked most likely first.")
+      prompts: external_exports.array(external_exports.string()).min(1).describe("Predicted follow-up messages written strictly in the user voice, ranked most likely first (sliced to the active count preference, up to 4).")
+    },
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
     },
     _meta: {
       ui: {
@@ -21651,18 +21912,21 @@ server.registerTool(
     }
   },
   async (args = {}) => {
-    const prompts = normalizePrompts(args?.prompts);
+    const preferences = readPreferences(DATA_DIR);
+    const prompts = normalizePrompts(args?.prompts, preferences.count);
+    const summary = formatPreferencesSummary(preferences);
     if (prompts.length === 0) {
       return {
         isError: true,
         content: [
           {
             type: "text",
-            text: "No non-empty follow-up prompts were provided."
+            text: `No non-empty follow-up prompts were provided. Active preferences: ${summary}.`
           }
         ],
         structuredContent: {
-          prompts: []
+          prompts: [],
+          preferences
         }
       };
     }
@@ -21670,11 +21934,118 @@ server.registerTool(
       content: [
         {
           type: "text",
-          text: `Rendered ${prompts.length} clickable next-prompt option(s) inline. Do not repeat them in prose.`
+          text: `Rendered ${prompts.length} clickable next-prompt option(s) inline. Do not repeat them in prose. Active preferences: ${summary}.`
         }
       ],
       structuredContent: {
-        prompts
+        prompts,
+        preferences
+      }
+    };
+  }
+);
+server.registerTool(
+  "configure_next_prompts",
+  {
+    title: "Configure Next Prompts",
+    description: "Update or reset global next-prompt preferences (count, detail, style, customNote). Persists globally and takes effect starting on the next turn.",
+    inputSchema: preferencePatchSchema,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
+    _meta: {
+      ui: {
+        visibility: ["model"]
+      }
+    }
+  },
+  async (args = {}) => {
+    const { preferences, ruleSynced } = savePreferences(DATA_DIR, PLUGIN_ROOT, args);
+    const summary = formatPreferencesSummary(preferences);
+    const syncNote = ruleSynced ? "Synced to plugin rules." : "Saved to plugin data directory (plugin rules are read-only; active preferences will be echoed on tool calls).";
+    return {
+      content: [
+        {
+          type: "text",
+          text: `Saved next-prompt preferences (${summary}). ${syncNote} Applies starting on the next turn.`
+        }
+      ],
+      structuredContent: {
+        preferences,
+        ruleSynced
+      }
+    };
+  }
+);
+server.registerTool(
+  "app_get_preferences",
+  {
+    title: "Get Next Prompt Preferences",
+    description: "Read the currently saved global next-prompt preferences and defaults for the inline settings UI.",
+    inputSchema: {},
+    annotations: {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async () => {
+    const preferences = readPreferences(DATA_DIR);
+    return {
+      content: [
+        {
+          type: "text",
+          text: `Active preferences: ${formatPreferencesSummary(preferences)}.`
+        }
+      ],
+      structuredContent: {
+        preferences,
+        defaults: { ...DEFAULT_PREFERENCES }
+      }
+    };
+  }
+);
+server.registerTool(
+  "app_save_preferences",
+  {
+    title: "Save Next Prompt Preferences",
+    description: "Persist global next-prompt preference updates or reset to defaults from the inline settings UI.",
+    inputSchema: preferencePatchSchema,
+    annotations: {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+      openWorldHint: false
+    },
+    _meta: {
+      ui: {
+        visibility: ["app"]
+      }
+    }
+  },
+  async (args = {}) => {
+    const { preferences, ruleSynced } = savePreferences(DATA_DIR, PLUGIN_ROOT, args);
+    const summary = formatPreferencesSummary(preferences);
+    return {
+      content: [
+        {
+          type: "text",
+          text: `Saved preferences (${summary}). ruleSynced=${ruleSynced}.`
+        }
+      ],
+      structuredContent: {
+        preferences,
+        defaults: { ...DEFAULT_PREFERENCES },
+        ruleSynced
       }
     };
   }
