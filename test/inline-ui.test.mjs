@@ -520,17 +520,30 @@ test('dist/inline.html settings drawer hydrates fresh preferences on every open 
           await wait(90);
           log.extra.afterPresetsPressed = pressedLabels(drawer);
 
-          // 3. Custom note via Enter
+          // 3. Custom note via Enter -> saves and auto-closes drawer
           noteInput.value = 'Prefer unit tests';
           noteInput.dispatchEvent(new iframe.contentWindow.Event('input', { bubbles: true }));
           noteInput.dispatchEvent(new iframe.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
           await wait(90);
+          log.extra.afterEnterDrawerHidden = drawer.hidden;
+          log.extra.afterEnterExpanded = settingsBtn.getAttribute('aria-expanded');
 
-          // 4. Custom note via Save button
+          // Reopen for Save button check
+          settingsBtn.click();
+          await wait(120);
+
+          // 4. Custom note via Save button -> saves and auto-closes drawer
           noteInput.value = 'Include benchmarks';
           noteInput.dispatchEvent(new iframe.contentWindow.Event('input', { bubbles: true }));
           findButtonByText(drawer, 'Save').click();
           await wait(90);
+          log.extra.afterSaveDrawerHidden = drawer.hidden;
+          log.extra.afterSaveExpanded = settingsBtn.getAttribute('aria-expanded');
+          log.extra.afterSaveStatus = statusEl.textContent.trim();
+
+          // Reopen for Clear / Reset
+          settingsBtn.click();
+          await wait(120);
 
           // 5. Clear custom note
           findButtonByText(drawer, 'Clear').click();
@@ -554,12 +567,15 @@ test('dist/inline.html settings drawer hydrates fresh preferences on every open 
           log.extra.reopenedPressed = pressedLabels(drawer);
           log.extra.reopenedNote = noteInput.value;
 
-          // 8. Failed save shows error status
+          // 8. Failed Save keeps drawer open and shows error status
           failNextSave = true;
-          findButtonByText(drawer, '4').click();
+          noteInput.value = 'Unsaved draft';
+          noteInput.dispatchEvent(new iframe.contentWindow.Event('input', { bubbles: true }));
+          findButtonByText(drawer, 'Save').click();
           await wait(100);
           log.extra.failedSaveStatus = statusEl.textContent.trim();
           log.extra.failedSaveClass = statusEl.className;
+          log.extra.failedSaveDrawerHidden = drawer.hidden;
 
           await raf2();
           finish();
@@ -578,6 +594,11 @@ test('dist/inline.html settings drawer hydrates fresh preferences on every open 
   assert.equal(report.extra.afterCountStatus, 'Saved (next turn)');
   assert.equal(report.extra.afterCountStatusHidden, false);
   assert.deepEqual(report.extra.afterPresetsPressed, ['2', 'Brief', 'Casual']);
+  assert.equal(report.extra.afterEnterDrawerHidden, true, 'pressing Enter in note input must close drawer on success');
+  assert.equal(report.extra.afterEnterExpanded, 'false');
+  assert.equal(report.extra.afterSaveDrawerHidden, true, 'clicking Save must close drawer on success');
+  assert.equal(report.extra.afterSaveExpanded, 'false');
+  assert.equal(report.extra.afterSaveStatus, 'Saved (next turn)');
   assert.equal(report.extra.afterClearNote, '');
   assert.deepEqual(report.extra.afterResetPressed, ['3', 'Balanced', 'Default']);
 
@@ -588,6 +609,7 @@ test('dist/inline.html settings drawer hydrates fresh preferences on every open 
 
   assert.equal(report.extra.failedSaveStatus, 'Save failed');
   assert.ok(report.extra.failedSaveClass.includes('err'));
+  assert.equal(report.extra.failedSaveDrawerHidden, false, 'failed Save must keep drawer open');
 
   assert.deepEqual(
     report.toolCalls.map(({ name, arguments: args }) => ({ name, arguments: args })),
@@ -597,11 +619,13 @@ test('dist/inline.html settings drawer hydrates fresh preferences on every open 
       { name: 'app_save_preferences', arguments: { detail: 'brief' } },
       { name: 'app_save_preferences', arguments: { style: 'casual' } },
       { name: 'app_save_preferences', arguments: { customNote: 'Prefer unit tests' } },
+      { name: 'app_get_preferences', arguments: {} },
       { name: 'app_save_preferences', arguments: { customNote: 'Include benchmarks' } },
+      { name: 'app_get_preferences', arguments: {} },
       { name: 'app_save_preferences', arguments: { customNote: '' } },
       { name: 'app_save_preferences', arguments: { reset: true } },
       { name: 'app_get_preferences', arguments: {} },
-      { name: 'app_save_preferences', arguments: { count: 4 } }
+      { name: 'app_save_preferences', arguments: { customNote: 'Unsaved draft' } }
     ]
   );
 });

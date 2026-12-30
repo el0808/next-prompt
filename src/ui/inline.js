@@ -293,7 +293,7 @@ async function toggleDrawer() {
   }
 }
 
-async function savePreferencesPatch(patch) {
+async function savePreferencesPatch(patch, { closeOnSuccess = false } = {}) {
   if (!state.connected || !state.canCallServerTools || state.isSavingPrefs || state.isLoadingPrefs) return;
   prefsMutationSeq += 1;
   state.isSavingPrefs = true;
@@ -316,6 +316,9 @@ async function savePreferencesPatch(patch) {
       if (!state.noteDirty || Object.prototype.hasOwnProperty.call(patch, 'customNote') || patch.reset) {
         noteInputEl.value = state.preferences.customNote;
         state.noteDirty = false;
+      }
+      if (closeOnSuccess) {
+        state.drawerOpen = false;
       }
       state.notice = { key: 'saved', tone: 'ok' };
     }
@@ -516,7 +519,7 @@ noteInputEl.addEventListener('keydown', (e) => {
   if (e.isComposing) return;
   if (e.key === 'Enter') {
     e.preventDefault();
-    void savePreferencesPatch({ customNote: sanitizeCustomNote(noteInputEl.value) });
+    void savePreferencesPatch({ customNote: sanitizeCustomNote(noteInputEl.value) }, { closeOnSuccess: true });
   } else if (e.key === 'Escape') {
     e.preventDefault();
     closeDrawer();
@@ -524,7 +527,7 @@ noteInputEl.addEventListener('keydown', (e) => {
 });
 
 noteSaveEl.addEventListener('click', () => {
-  void savePreferencesPatch({ customNote: sanitizeCustomNote(noteInputEl.value) });
+  void savePreferencesPatch({ customNote: sanitizeCustomNote(noteInputEl.value) }, { closeOnSuccess: true });
 });
 
 noteClearEl.addEventListener('click', () => {
