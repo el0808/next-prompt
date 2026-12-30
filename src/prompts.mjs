@@ -1,4 +1,4 @@
-export const VERSION = '1.2.0';
+export const VERSION = '1.2.1';
 export const MAX_PROMPTS = 4;
 export const MAX_PROMPT_LENGTH = 200;
 export const MAX_CUSTOM_NOTE_LENGTH = 120;

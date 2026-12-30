@@ -5,6 +5,7 @@ import {
 } from '@modelcontextprotocol/ext-apps';
 import {
   VERSION,
+  MAX_PROMPTS,
   DEFAULT_PREFERENCES,
   normalizePreferences,
   normalizePrompts,
@@ -476,7 +477,7 @@ function render() {
 }
 
 function applyPrompts(rawList, isFinal) {
-  const cleaned = normalizePrompts(rawList, state.preferences.count);
+  const cleaned = normalizePrompts(rawList, isFinal ? MAX_PROMPTS : state.preferences.count);
   if (cleaned.length > 0) {
     state.prompts = cleaned;
     state.phase = 'ready';

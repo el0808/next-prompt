@@ -152,10 +152,10 @@ async function withMcpServer(fn, options = {}) {
   }
 }
 
-test('bundled mcp-server reports version 1.2.0 and tools/resources capabilities on initialize', async () => {
+test('bundled mcp-server reports version 1.2.1 and tools/resources capabilities on initialize', async () => {
   await withMcpServer(async ({ initRes }) => {
     assert.equal(initRes.result.serverInfo.name, 'next-prompt');
-    assert.equal(initRes.result.serverInfo.version, '1.2.0');
+    assert.equal(initRes.result.serverInfo.version, '1.2.1');
     assert.ok(initRes.result.capabilities.tools);
     assert.ok(initRes.result.capabilities.resources);
   });
@@ -198,7 +198,7 @@ test('bundled mcp-server declares prefersBorder: false and com.google.antigravit
   });
 });
 
-test('bundled mcp-server deduplicates prompts, accepts 180-char prompts without truncation, and rejects whitespace-only prompts', async () => {
+test('bundled mcp-server deduplicates prompts, enforces 200-char cap, drops blank items in mixed arrays, and rejects all-whitespace prompts', async () => {
   await withMcpServer(async ({ proc, nextMessage }) => {
     sendRpc(proc, {
       jsonrpc: '2.0',

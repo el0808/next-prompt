@@ -1,6 +1,6 @@
 # Antigravity Agent Installation Guide
 
-Execute these steps in order to install or upgrade `next-prompt` v1.2.0 cleanly from pre-built `dist/` bundles, preserving unrelated plugins and saved preferences.
+Execute these steps in order to install or upgrade `next-prompt` cleanly from pre-built `dist/` bundles, preserving unrelated plugins and saved preferences.
 
 ## 1. Verify Node.js
 
@@ -14,7 +14,7 @@ node -v
 
 ## 2. Install or Upgrade
 
-Clone the repository into a temporary directory and run `scripts/install-local.mjs` directly (pre-built `dist/` artifacts are committed). The installer prunes legacy files from older versions, copies the clean v1.2.0 bundle into `~/.gemini/config/plugins/next-prompt`, and automatically preserves and re-applies any existing `${PLUGIN_DATA}/prefs.json` (default `~/.gemini/antigravity/plugin_data/next-prompt/prefs.json`) into `rules/AGENTS.md`.
+Clone the repository into a temporary directory and run `scripts/install-local.mjs` directly (pre-built `dist/` artifacts are committed). The installer prunes legacy files from older versions, copies the clean plugin bundle into `~/.gemini/config/plugins/next-prompt`, and automatically preserves and re-applies any existing `${PLUGIN_DATA}/prefs.json` (default `~/.gemini/antigravity/plugin_data/next-prompt/prefs.json`) into `rules/AGENTS.md`.
 
 macOS / Linux:
 
@@ -38,7 +38,7 @@ Workspace-level alternative: pass `--target-dir=.agents/plugins/next-prompt` onl
 
 **Completion criterion**: The installer exits `0`, prints `Installed clean next-prompt inline plugin to .../plugins/next-prompt`, and prints either `Preserved and re-applied saved preferences` or `synced default preferences`.
 
-## 3. Verify v1.2.0 Runtime Artifacts
+## 3. Verify Runtime Artifacts
 
 Run this verification check against the installed directory (adjust `root` if installed to a custom `--target-dir`):
 
@@ -68,7 +68,7 @@ for (const rel of required) {
 }
 
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "plugin.json"), "utf8"));
-if (manifest.version !== "1.2.0") throw new Error(`Unexpected version: ${manifest.version}`);
+if (!/^\d+\.\d+\.\d+/.test(String(manifest.version || ""))) throw new Error(`Unexpected version: ${manifest.version}`);
 
 const mcp = JSON.parse(fs.readFileSync(path.join(root, "mcp_config.json"), "utf8"));
 const args = mcp?.mcpServers?.["next-prompt-inline"]?.args || [];
@@ -87,11 +87,11 @@ const m = html.match(/<script>([\s\S]*)<\/script>/);
 if (!m) throw new Error("Missing inline script");
 new vm.Script(m[1], { filename: "inline.html" });
 
-console.log("Verified next-prompt v1.2.0 artifacts OK:", html.length, "bytes");
+console.log(`Verified next-prompt v${manifest.version} artifacts OK:`, html.length, "bytes");
 '
 ```
 
-**Completion criterion**: Command exits `0` and prints `Verified next-prompt v1.2.0 artifacts OK`.
+**Completion criterion**: Command exits `0` and prints `Verified next-prompt v... artifacts OK`.
 
 ## 4. Refresh MCP Server (with Sandbox Fallback)
 

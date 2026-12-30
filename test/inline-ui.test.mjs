@@ -835,3 +835,67 @@ test('dist/inline.html falls back to navigator.language when hostContext.locale 
   assert.equal(report.extra.lang, expectZh ? 'zh-CN' : 'en');
   assert.deepEqual(report.extra.editTexts, [expectZh ? '改' : 'Edit']);
 });
+
+test('dist/inline.html preserves all server-returned prompts on tool-result even if settings drawer hydrated a smaller count', {
+  skip: !CHROME_BIN
+}, async () => {
+  const inlineHtml = fs.readFileSync(path.join(ROOT, 'dist', 'inline.html'), 'utf8');
+  const report = await runHarnessScenario(inlineHtml, `
+    window.addEventListener('message', (event) => {
+      const msg = event.data;
+      if (!msg || msg.jsonrpc !== '2.0') return;
+      if (msg.method === 'ui/initialize') {
+        log.initialized = true;
+        iframe.contentWindow.postMessage({
+          jsonrpc: '2.0',
+          id: msg.id,
+          result: {
+            protocolVersion: msg.params?.protocolVersion || '2026-01-26',
+            hostInfo: { name: 'antigravity-harness', version: '1.0.0' },
+            hostCapabilities: { message: {}, serverTools: {} },
+            hostContext: { theme: 'dark', locale: 'zh-CN', platform: 'web', displayMode: 'inline' }
+          }
+        }, '*');
+        return;
+      }
+      if (msg.method === 'tools/call') {
+        iframe.contentWindow.postMessage({
+          jsonrpc: '2.0',
+          id: msg.id,
+          result: {
+            content: [{ type: 'text', text: 'ok' }],
+            structuredContent: {
+              preferences: { count: 2, detail: 'balanced', style: 'default', customNote: '' }
+            }
+          }
+        }, '*');
+        return;
+      }
+      if (msg.method === 'ui/notifications/initialized') {
+        log.initializedNotif = true;
+        (async () => {
+          await wait(100);
+          iframe.contentDocument.getElementById('settingsBtn').click();
+          await wait(120);
+          iframe.contentWindow.postMessage({
+            jsonrpc: '2.0',
+            method: 'ui/notifications/tool-result',
+            params: {
+              content: [{ type: 'text', text: 'Rendered 4' }],
+              structuredContent: {
+                prompts: ['P1', 'P2', 'P3', 'P4'],
+                preferences: { count: 4, detail: 'balanced', style: 'default', customNote: '' }
+              }
+            }
+          }, '*');
+          await wait(120);
+          await raf2();
+          finish();
+        })();
+      }
+    });
+  `);
+
+  assert.deepEqual(report.iframeErrors, []);
+  assert.deepEqual(report.chipTexts, ['P1', 'P2', 'P3', 'P4']);
+});

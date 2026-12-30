@@ -21612,7 +21612,7 @@ var StdioServerTransport = class {
 };
 
 // src/prompts.mjs
-var VERSION = "1.2.0";
+var VERSION = "1.2.1";
 var MAX_PROMPTS = 4;
 var MAX_PROMPT_LENGTH = 200;
 var MAX_CUSTOM_NOTE_LENGTH = 120;
